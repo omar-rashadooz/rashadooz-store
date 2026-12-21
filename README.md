@@ -1,16 +1,20 @@
 # RASHADOOZ STORE
 
-متجر تطبيقات عربي (RTL) يعمل على GitHub Pages باستخدام HTML وCSS وJavaScript فقط، دون قاعدة بيانات أو Backend.
+RASHADOOZ STORE is an Arabic, right-to-left app store built with HTML, CSS, and vanilla JavaScript. It uses a dark visual theme with red branding, white text, gray app cards, and the Cairo font.
 
-## المميزات
+## Features
 
-- هوية RASHADOOZ STORE مع الشعار المرفق.
-- تصميم داكن بالأحمر والأسود والأبيض والرمادي، وخط Cairo محلي.
-- صفحة رئيسية وصفحة تفاصيل مستقلة لكل تطبيق.
-- بحث، ومعرض لأربع صور، وزر تنزيل، وقائمة «للتحميل لاحقًا».
-- قائمة المحفوظات تعمل عبر LocalStorage على متصفح الزائر.
+- RASHADOOZ STORE branding and logo.
+- Responsive Arabic RTL interface.
+- Dark theme using red, black, white, and gray.
+- Dedicated details page for each application.
+- App search.
+- Four-image application gallery.
+- Download button using the URL configured for each app.
+- Save-for-later list stored in the visitor's browser with `localStorage`.
+- No database or backend required.
 
-## بنية الملفات
+## Project Structure
 
 ```text
 .
@@ -38,9 +42,11 @@
         └── 4-1.png
 ```
 
-## إضافة تطبيق جديد
+## Application Assets
 
-أنشئ مجلدًا برقم ID جديد داخل `apps`، مثل `apps/2/`، وضع الملفات التالية مع استبدال `2` برقم التطبيق: 
+Each application has its own folder inside `apps/`. The folder name is the application's numeric ID.
+
+For example, the files for application ID `2` must be placed in `apps/2/` and named as follows:
 
 ```text
 name-2.txt
@@ -53,51 +59,44 @@ background-2.png
 4-2.png
 ```
 
-- اكتب اسم التطبيق داخل `name-ID.txt`.
-- اكتب الوصف المختصر داخل `description-ID.txt`.
-- صورة الشعار `logo-ID.png`، والخلفية `background-ID.png`.
-- صور التطبيق الأربع `1-ID.png` حتى `4-ID.png`.
+Replace `2` in the filenames with the relevant application ID.
 
-بعدها سجّل التطبيق في مصفوفة `apps` داخل `apps.json`:
+| File | Description |
+|---|---|
+| `name-ID.txt` | Application name |
+| `description-ID.txt` | Short application description |
+| `logo-ID.png` | Application logo |
+| `background-ID.png` | Header background displayed on the app details page |
+| `1-ID.png` to `4-ID.png` | The four application screenshots |
+
+## Registering an Application
+
+Every application must also be registered in `apps.json`. Add an entry to the `apps` array:
 
 ```json
 {
   "apps": [
-    { "id": 1, "downloadUrl": "https://github.com/USER/REPO/releases/download/v1/app.apk", "version": "1.0.0", "size": "25 MB" },
-    { "id": 2, "downloadUrl": "https://github.com/USER/REPO/releases/download/v1/app2.apk", "version": "1.0.0", "size": "18 MB" }
+    {
+      "id": 1,
+      "downloadUrl": "https://github.com/USER/REPO/releases/download/v1/app.apk",
+      "version": "1.0.0",
+      "size": "25 MB"
+    },
+    {
+      "id": 2,
+      "downloadUrl": "https://github.com/USER/REPO/releases/download/v1/app2.apk",
+      "version": "1.0.0",
+      "size": "18 MB"
+    }
   ]
 }
 ```
 
-ضع رابط الملف الفعلي في `downloadUrl`، وليس رابط صفحة المستودع فقط. اتركه فارغًا مؤقتًا إذا لم يتوفر رابط التنزيل بعد.
+- `id`: Must match the application's folder name.
+- `downloadUrl`: Direct URL to the downloadable application file.
+- `version`: Application version displayed by the store.
+- `size`: Application file size displayed by the store.
 
-**مهم:** يجب إضافة كل تطبيق إلى `apps.json`؛ GitHub Pages لا يسرد مجلدات المستودع تلقائيًا.
+Use a direct download URL, not just the repository page URL. If a download is not available yet, leave `downloadUrl` empty.
 
-## تخصيص رابط GitHub
-
-افتح `site-config.js` وضع رابط حسابك:
-
-```js
-window.STORE_CONFIG = {
-  storeName: "RASHADOOZ STORE",
-  githubUrl: "https://github.com/your-username"
-};
-```
-
-## النشر على GitHub Pages
-
-1. ارفع محتويات هذا المجلد إلى المستودع.
-2. افتح Settings ثم Pages.
-3. اختر Deploy from a branch.
-4. اختر `main` ومجلد `/(root)` ثم Save.
-
-## التشغيل محليًا
-
-من داخل مجلد المشروع شغّل:
-
-```bash
-python3 -m http.server 8000
-```
-
-ثم افتح `http://localhost:8000`. لا تفتح `index.html` مباشرة لأن الموقع يحتاج خادم HTTP لقراءة JSON وملفات النص.
-# rashadooz-store
+**Important:** GitHub Pages does not automatically discover application folders. Every application must be listed in `apps.json`.
