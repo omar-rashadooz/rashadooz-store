@@ -2,9 +2,9 @@
   "apps": [
     {
       "id": 1,
-      "downloadUrl": "",
-      "version": "1.0.0",
-      "size": "—"
+      "downloadUrl": "https://github.com/omar-rashadooz/rashadooz-board/releases/download/v0.7/rashadooz-board_v0.7.apk",
+      "version": "v0.7",
+      "size": "548 KB"
     }
   ]
 }
