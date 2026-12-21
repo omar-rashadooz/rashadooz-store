@@ -1,9 +1,11 @@
 package com.rashadooz.store
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -22,7 +24,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
-import android.app.Activity
 
 class MainActivity : Activity() {
 
@@ -30,8 +31,10 @@ class MainActivity : Activity() {
         private const val STORE_URL =
             "https://omar-rashadooz.github.io/rashadooz-store/"
         private const val STORE_HOST = "omar-rashadooz.github.io"
-        private const val BG = Color.rgb(11, 11, 13)
-        private const val RED = Color.rgb(225, 29, 46)
+
+        // Color.rgb() is a function call, so these must be val, not const val.
+        private val BG = Color.rgb(11, 11, 13)
+        private val RED = Color.rgb(225, 29, 46)
     }
 
     private lateinit var webView: WebView
@@ -58,9 +61,8 @@ class MainActivity : Activity() {
             isIndeterminate = false
             max = 100
             progress = 0
-            progressTintList = android.content.res.ColorStateList.valueOf(RED)
-            progressBackgroundTintList =
-                android.content.res.ColorStateList.valueOf(BG)
+            progressTintList = ColorStateList.valueOf(RED)
+            progressBackgroundTintList = ColorStateList.valueOf(BG)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 dp(3)
@@ -135,15 +137,15 @@ class MainActivity : Activity() {
         } else {
             webView.restoreState(savedInstanceState)
         }
-
     }
 
     private fun handleNavigation(uri: Uri): Boolean {
         val scheme = uri.scheme?.lowercase()
         if (scheme == "http" || scheme == "https") {
             val host = uri.host.orEmpty().lowercase()
-            if (host == STORE_HOST || host.endsWith(".github.com") ||
-                host == "github.com" || host == "raw.githubusercontent.com") {
+            if (host == STORE_HOST || host == "github.com" ||
+                host.endsWith(".github.com") ||
+                host == "raw.githubusercontent.com") {
                 return false
             }
         }
@@ -164,8 +166,9 @@ class MainActivity : Activity() {
         mimeType: String?
     ) {
         try {
+            val fileName = URLUtilCompat.fileName(contentDisposition, url)
             val request = DownloadManager.Request(Uri.parse(url)).apply {
-                setTitle(URLUtilCompat.fileName(contentDisposition, url))
+                setTitle(fileName)
                 setDescription("جارٍ تنزيل الملف من RASHADOOZ STORE")
                 setMimeType(mimeType ?: "application/vnd.android.package-archive")
                 setNotificationVisibility(
@@ -173,15 +176,19 @@ class MainActivity : Activity() {
                 )
                 setAllowedOverMetered(true)
                 setAllowedOverRoaming(true)
-                addRequestHeader("User-Agent", userAgent ?: "")
+                userAgent?.let { addRequestHeader("User-Agent", it) }
                 setDestinationInExternalPublicDir(
                     Environment.DIRECTORY_DOWNLOADS,
-                    URLUtilCompat.fileName(contentDisposition, url)
+                    fileName
                 )
             }
             val manager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
             manager.enqueue(request)
-            Toast.makeText(this, "بدأ التنزيل — تحقق من الإشعارات", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "بدأ التنزيل — تحقق من الإشعارات",
+                Toast.LENGTH_LONG
+            ).show()
         } catch (_: Exception) {
             Toast.makeText(this, "تعذّر بدء التنزيل", Toast.LENGTH_LONG).show()
         }
@@ -214,9 +221,7 @@ class MainActivity : Activity() {
         panel.addView(Button(this).apply {
             text = "إعادة المحاولة"
             setTextColor(Color.WHITE)
-            setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(RED)
-            )
+            backgroundTintList = ColorStateList.valueOf(RED)
             setOnClickListener {
                 hideError()
                 webView.loadUrl(STORE_URL)
@@ -265,13 +270,13 @@ class MainActivity : Activity() {
     }
 }
 
-/** Small helper to get a safe download filename from the server response. */
 private object URLUtilCompat {
     fun fileName(contentDisposition: String?, url: String): String {
-        val fromHeader = contentDisposition
-            ?.let { android.webkit.URLUtil.guessFileName(url, it, null) }
-        val guessed = fromHeader
-            ?: android.webkit.URLUtil.guessFileName(url, null, null)
+        val guessed = android.webkit.URLUtil.guessFileName(
+            url,
+            contentDisposition,
+            null
+        )
         return guessed.substringAfterLast('/').ifBlank { "download.apk" }
     }
 }
