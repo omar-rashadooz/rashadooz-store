@@ -4,7 +4,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const elements = {
     homeView: $("#homeView"), detailView: $("#detailView"), detailContent: $("#detailContent"),
-    appsGrid: $("#appsGrid"), appCount: $("#appCount"), savedCount: $("#savedCount"),
+    appsGrid: $("#appsGrid"), savedCount: $("#savedCount"),
     searchInput: $("#searchInput"), emptyState: $("#emptyState"), emptyTitle: $("#emptyTitle"),
     emptyMessage: $("#emptyMessage"), emptyAction: $("#emptyAction"), loadError: $("#loadError"),
     hero: $("#hero"), listKicker: $("#listKicker"), listTitle: $("#listTitle"),
@@ -132,14 +132,11 @@
 
     const cardTop = document.createElement("div");
     cardTop.className = "card-topline";
-    const appId = document.createElement("span");
-    appId.className = "app-id";
-    appId.textContent = `APP / ${String(app.id).padStart(2, "0")}`;
     const saveIcon = document.createElement("span");
     saveIcon.className = `card-bookmark${savedIds.has(app.id) ? " saved" : ""}`;
     saveIcon.textContent = savedIds.has(app.id) ? "♥" : "♡";
     saveIcon.setAttribute("aria-hidden", "true");
-    cardTop.append(appId, saveIcon);
+    cardTop.append(saveIcon);
 
     const identity = document.createElement("div");
     identity.className = "card-identity";
@@ -180,7 +177,6 @@
     elements.listKicker.textContent = isSaved ? "قائمتك الشخصية" : "المكتبة";
     elements.listTitle.textContent = isSaved ? "محفوظاتك" : "اكتشف التطبيقات";
     elements.listSubtitle.textContent = isSaved ? "التطبيقات التي اخترت الاحتفاظ بها للعودة إليها لاحقًا." : "اختَر تطبيقك القادم واطّلع على تفاصيله.";
-    elements.appCount.textContent = String(filtered.length);
     elements.appsGrid.replaceChildren(...filtered.map(makeAppCard));
 
     const noApps = filtered.length === 0;
@@ -223,14 +219,11 @@
     logo.append(fallback);
     const titleGroup = document.createElement("div");
     titleGroup.className = "detail-title-group";
-    const tag = document.createElement("span");
-    tag.className = "detail-tag";
-    tag.textContent = `تطبيق رقم ${app.id}`;
     const title = document.createElement("h1");
     title.textContent = app.name;
     const version = document.createElement("p");
     version.textContent = `الإصدار ${app.version}`;
-    titleGroup.append(tag, title, version);
+    titleGroup.append(title, version);
     intro.append(logo, titleGroup);
 
     const content = document.createElement("div");
@@ -309,7 +302,7 @@
     rule.className = "side-rule";
     const meta = document.createElement("div");
     meta.className = "app-meta-list";
-    [["معرّف التطبيق", `#${app.id}`], ["الإصدار", app.version], ["حجم الملف", app.size]].forEach(([label, value]) => {
+    [["الإصدار", app.version], ["حجم الملف", app.size]].forEach(([label, value]) => {
       const row = document.createElement("div");
       row.className = "meta-row";
       const key = document.createElement("span");
