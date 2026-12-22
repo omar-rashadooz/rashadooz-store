@@ -11,6 +11,12 @@
       "downloadUrl": "https://github.com/omar-rashadooz/Turbo_race.ESP32/releases/download/v0.1/Rashadooz_Race.apk",
       "version": "v0.1",
       "size": "60 KB"    
+    },
+    {
+      "id": 3,
+      "downloadUrl": "https://github.com/omar-rashadooz/A.S.M/releases/download/v0.6/ASM.apk",
+      "version": "v0.6",
+      "size": "8 MB"
     }
   ]
 }
