@@ -92,9 +92,9 @@
           downloadUrl: safeHttpUrl(entry.downloadUrl),
           version: typeof entry.version === "string" ? entry.version : "—",
           size: typeof entry.size === "string" ? entry.size : "—",
-          logo: assetUrl(id, `logo-${id}.png`),
-          background: assetUrl(id, `background-${id}.png`),
-          screenshots: [1, 2, 3, 4].map((number) => assetUrl(id, `${number}-${id}.png`))
+          logo: assetUrl(id, `logo-${id}.webp`),
+          background: assetUrl(id, `background-${id}.webp`),
+          screenshots: [1, 2, 3, 4].map((number) => assetUrl(id, `${number}-${id}.webp`))
         };
       }));
       apps = loaded.filter(Boolean).sort((a, b) => b.id - a.id);
