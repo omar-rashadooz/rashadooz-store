@@ -17,6 +17,7 @@
   let apps = [];
   let currentRoute = "home";
   let toastTimer = null;
+  let lastList = "home";
   let savedIds = readSavedIds();
 
   function readSavedIds() {
@@ -38,7 +39,8 @@
   }
 
   function updateSavedCount() {
-    elements.savedCount.textContent = String(savedIds.size);
+    const count = apps.length ? apps.filter((app) => savedIds.has(app.id)).length : savedIds.size;
+    elements.savedCount.textContent = String(count);
   }
 
   function showToast(message) {
@@ -335,12 +337,14 @@
         elements.homeView.hidden = true;
         elements.detailView.hidden = false;
         elements.detailContent.replaceChildren(buildDetail(app));
+        window.scrollTo(0, 0);
       } else {
         window.location.hash = "home";
         return;
       }
     } else {
       currentRoute = hash === "saved" ? "saved" : "home";
+      lastList = currentRoute;
       elements.detailView.hidden = true;
       elements.homeView.hidden = false;
       renderList();
@@ -372,7 +376,7 @@
   }
 
   $("#backButton").addEventListener("click", () => {
-    window.location.hash = currentRoute === "detail" ? "home" : "home";
+    window.location.hash = lastList;
   });
   $("#closeImageDialog").addEventListener("click", () => elements.imageDialog.close());
   elements.imageDialog.addEventListener("click", (event) => {
