@@ -17,6 +17,11 @@
       "downloadUrl": "https://github.com/omar-rashadooz/A.S.M/releases/download/v0.6/ASM.apk",
       "version": "v0.6",
       "size": "8 MB"
-    }
+    },
+    {
+      "id": 4,
+      "downloadUrl": "https://github.com/omar-rashadooz/CodeZ/releases/download/v1.0.0/CodeZ_v1.apk",
+      "version": "v1.0.0",
+      "size": "1.5 MB"
   ]
 }
